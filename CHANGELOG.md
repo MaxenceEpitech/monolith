@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **`editor.run_automation_tests` + `editor.list_automation_tests` actions** — Run / enumerate UE automation tests by full-path prefix (e.g. `MazeLegends.Bow`) via `FAutomationTestFramework` from inside the running editor. No PIE, no commandlet, no second editor process — sidesteps the `.uproject` file-lock that prevents `UnrealEditor -ExecCmds="Automation RunTests <prefix>"` from running while the editor is open. Returns a structured JSON summary (`success`, `total`, `passed`, `failed`, `skipped`) plus per-test results with error messages so agents can drive a regression suite end-to-end (e.g. "lock down a calibrated weapon's data-asset values; assert across edits"). Editor action count: 22 → 24. PR by **@MaxenceEpitech**.
 - **`mesh.export_mesh` action** — Exports a `UStaticMesh` or `USkeletalMesh` asset to an FBX file on disk via `UAssetExportTask` and the engine's built-in FBX exporter. Inverse operation of the existing `import_mesh` action; enables a round-trip workflow for editing project meshes in DCC tools (Blender, Maya, Houdini) directly from the agent — no manual right-click → Asset Actions → Export. Mesh action count: 7 → 8. PR by **@MaxenceEpitech**.
 
 ## [0.14.7] - 2026-04-26
